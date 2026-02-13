@@ -863,42 +863,38 @@ for d = 1:num_devices
     
     % Plot spectra
     if is_onoff
-        plot(on_data.frequencies, 20*log10(on_data.avg_spectrum), 'b-', 'LineWidth', 2, ...
-             'DisplayName', 'ON');
-        plot(off_data.frequencies, 20*log10(off_data.avg_spectrum), 'r--', 'LineWidth', 1.5, ...
-             'DisplayName', 'OFF');
+        plot(on_data.frequencies, 20*log10(on_data.avg_spectrum), 'b-', 'LineWidth', 1.5);
+        plot(off_data.frequencies, 20*log10(off_data.avg_spectrum), 'r--', 'LineWidth', 1);
     else
-        plot(on_data.frequencies, 20*log10(on_data.avg_spectrum), 'b-', 'LineWidth', 2, ...
-             'DisplayName', 'Spectrum');
+        plot(on_data.frequencies, 20*log10(on_data.avg_spectrum), 'b-', 'LineWidth', 1.5);
     end
-    
+
     % Mark signatures
     if isfield(all_signatures.(device), 'frequencies')
         for s = 1:length(all_signatures.(device).frequencies)
             sig_freq = all_signatures.(device).frequencies(s);
             [~, idx] = min(abs(on_data.frequencies - sig_freq));
             sig_mag = 20*log10(on_data.avg_spectrum(idx));
-            
-            plot(sig_freq, sig_mag, 'go', 'MarkerSize', 12, 'LineWidth', 3, ...
-                 'MarkerFaceColor', 'g');
-            text(sig_freq, sig_mag + 5, sprintf('%.0f Hz', sig_freq), ...
-                 'FontSize', 9, 'Color', 'g', 'FontWeight', 'bold', ...
-                 'HorizontalAlignment', 'center');
+
+            plot(sig_freq, sig_mag, 'rv', 'MarkerSize', 8, 'LineWidth', 1.5, ...
+                 'MarkerFaceColor', 'r', 'HandleVisibility', 'off');
+            text(sig_freq, sig_mag + 3, sprintf('%.0f', sig_freq), ...
+                 'FontSize', 8, 'Color', [0.8 0 0], 'FontWeight', 'bold', ...
+                 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
         end
     end
-    
-    xlabel('Frequency (Hz)', 'FontWeight', 'bold');
-    ylabel('Magnitude (dB)', 'FontWeight', 'bold');
-    
+
+    xlabel('Frequency (Hz)');
+    ylabel('Magnitude (dB)');
+
     % Use original name if available
     if isfield(all_signatures.(device), 'original_name')
         title_text = all_signatures.(device).original_name;
     else
         title_text = strrep(device, '_', ' ');
     end
-    
-    title(title_text, 'FontSize', 13, 'FontWeight', 'bold');
-    legend('Location', 'best', 'FontSize', 9);
+
+    title(title_text, 'FontSize', 12, 'FontWeight', 'bold');
     xlim([params.min_frequency params.max_frequency]);
 end
 
